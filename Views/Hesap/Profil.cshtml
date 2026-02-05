@@ -1,0 +1,197 @@
+﻿@model HuveKitapProje.Models.Kullanici
+
+@{
+    ViewData["Title"] = "Profil - " + Model.AdSoyad;
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden sticky-top" style="top: 20px;">
+                <div class="bg-success py-5" style="background: linear-gradient(135deg, #198754 0%, #14532d 100%);"></div>
+                <div class="card-body text-center pt-0 text-dark bg-white">
+                    <div class="position-relative" style="margin-top: -60px;">
+                        <img src="@(Model.ProfilResmiUrl ?? "/images/default-avatar.png")"
+                             class="rounded-circle border border-5 border-white shadow-sm mb-3"
+                             style="width: 120px; height: 120px; object-fit: cover;">
+                    </div>
+                    <h4 class="fw-bold mb-0">@Model.AdSoyad</h4>
+                    <p class="text-muted small">@@@Model.KullaniciAdi</p>
+
+                    <div class="d-flex justify-content-center gap-2 mb-4">
+                        <span class="badge rounded-pill bg-light text-success border border-success border-opacity-25 px-3">📜 Alıntı Ustası</span>
+                        <span class="badge rounded-pill bg-light text-primary border border-primary border-opacity-25 px-3">💻 Yazılım Okuru</span>
+                    </div>
+
+                    <div class="bg-light rounded-4 p-3 mb-4">
+                        <div class="row g-0">
+                            <div class="col-4">
+                                <h5 class="fw-bold mb-0 text-success">@ViewBag.ToplamKitap</h5>
+                                <small class="text-muted fw-bold" style="font-size: 0.6rem;">KİTAP</small>
+                            </div>
+                            <div class="col-4 border-start border-end">
+                                <h5 class="fw-bold mb-0 text-primary">@ViewBag.OkunanKitap</h5>
+                                <small class="text-muted fw-bold" style="font-size: 0.6rem;">BİTTİ</small>
+                            </div>
+                            <div class="col-4">
+                                <h5 class="fw-bold mb-0 text-warning">@ViewBag.ToplamSayfa</h5>
+                                <small class="text-muted fw-bold" style="font-size: 0.6rem;">SAYFA</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="/Hesap/Duzenle" class="btn btn-dark rounded-pill fw-bold btn-sm shadow-sm">Profili Düzenle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-dark border-start border-4 border-success">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="fw-bold mb-1">Bugün Kaç Sayfa Okudun?</h6>
+                        <p class="text-muted small mb-0">Veri girerek ısı haritanı renklendir! 📈</p>
+                    </div>
+                    <form asp-action="OkumaKaydet" method="post" class="d-flex gap-2">
+                        <input type="number" name="sayfaSayisi" class="form-control form-control-sm rounded-pill text-center shadow-sm"
+                               placeholder="0" required style="width: 80px;">
+                        <button type="submit" class="btn btn-success btn-sm rounded-pill px-3 shadow-sm">
+                            <i class="bi bi-plus-lg"></i> Ekle
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 text-dark bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-target text-danger me-2"></i> @DateTime.Now.Year Okuma Hedefi</h5>
+                    <span class="fw-bold text-success">@ViewBag.OkunanKitap / @Model.OkumaHedefi Kitap</span>
+                </div>
+                <div class="progress rounded-pill mb-2" style="height: 12px; background-color: #e9ecef;">
+                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                         style="width: @(Model.OkumaHedefi > 0 ? (ViewBag.OkunanKitap * 100 / Model.OkumaHedefi) : 0)%"></div>
+                </div>
+                <p class="text-muted small mb-0">
+                    HuveKitap: Hedefinin %@(Model.OkumaHedefi > 0 ? (ViewBag.OkunanKitap * 100 / Model.OkumaHedefi) : 0) kadarını tamamladın. Gayret patron! 💪
+                </p>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-dark">
+                <h6 class="fw-bold mb-3 text-uppercase small">
+                    <i class="bi bi-calendar3 text-success me-2"></i> Okuma Yoğunluğu (Son 1 Yıl)
+                </h6>
+
+                <div class="heatmap-container overflow-auto pb-2">
+                    <div class="d-flex flex-wrap gap-1" id="heatmap" style="width: 850px;">
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <small class="text-muted">Toplam: <span class="fw-bold text-success">@ViewBag.YillikToplamSayfa Sayfa</span></small>
+                    <div class="d-flex align-items-center gap-1">
+                        <small class="text-muted me-2 small">Az</small>
+                        <div class="heat-box" style="background:#ebedf0;" title="Okuma yok"></div>
+                        <div class="heat-box" style="background:#9be9a8;" title="1-20 sayfa"></div>
+                        <div class="heat-box" style="background:#40c463;" title="20-50 sayfa"></div>
+                        <div class="heat-box" style="background:#216e39;" title="50+ sayfa"></div>
+                        <small class="text-muted ms-1 small">Çok</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white text-dark text-center">
+                        <h6 class="fw-bold mb-2">Puan Ortalaması</h6>
+                        <h2 class="display-4 fw-bold text-warning mb-0">@ViewBag.PuanOrtalamasi</h2>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white text-dark">
+                        <h6 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill text-primary me-2"></i> Kategori Dağılımı</h6>
+                        <canvas id="profilKategoriChart" style="max-height: 120px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .heat-box {
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+        transition: transform 0.2s;
+    }
+
+        .heat-box:hover {
+            transform: scale(1.4);
+            z-index: 10;
+            cursor: pointer;
+        }
+
+    [data-bs-theme="dark"] .bg-white {
+        background-color: #1a1c23 !important;
+    }
+
+    [data-bs-theme="dark"] .text-dark {
+        color: #ffffff !important;
+    }
+
+    [data-bs-theme="dark"] .heat-box[style*="#ebedf0"] {
+        background: #161b22 !important;
+    }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Isı Haritası Verisi
+            const heatmap = document.getElementById('heatmap');
+            const logs = @Html.Raw(Json.Serialize(ViewBag.IsiHaritasiVerisi ?? new List<object>()));
+
+            const today = new Date();
+            for (let i = 364; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(today.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+
+                const log = logs.find(l => l.tarih.split('T')[0] === dateStr);
+                const sayfa = log ? log.okunanSayfa : 0;
+
+                const box = document.createElement('div');
+                box.classList.add('heat-box');
+                box.title = `${dateStr}: ${sayfa} sayfa`;
+
+                if (sayfa === 0) box.style.background = '#ebedf0';
+                else if (sayfa <= 20) box.style.background = '#9be9a8';
+                else if (sayfa <= 50) box.style.background = '#40c463';
+                else box.style.background = '#216e39';
+
+                heatmap.appendChild(box);
+            }
+
+            // Kategori Grafiği
+            const ctx = document.getElementById('profilKategoriChart');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(ViewBag.KategoriEtiketleri)),
+                    datasets: [{
+                        data: @Html.Raw(Json.Serialize(ViewBag.KategoriSayilari)),
+                        backgroundColor: ['#198754', '#0d6efd', '#ffc107', '#0dcaf0', '#6610f2'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, cutout: '70%' }
+            });
+        });
+    </script>
+}

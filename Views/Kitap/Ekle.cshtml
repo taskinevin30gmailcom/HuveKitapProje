@@ -1,0 +1,92 @@
+﻿@model HuveKitapProje.Models.Kitap
+
+@{
+    ViewData["Title"] = "Yeni Kitap Ekle";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-white border-0 pt-4 ps-4">
+                    <h3 class="fw-bold text-dark mb-0">Yeni Kitap Ekle</h3>
+                    <p class="text-muted small">Kütüphanene yeni bir eser kazandır.</p>
+                </div>
+                <div class="card-body p-4">
+                    @* KRİTİK DÜZELTME: Dosya yüklemek için enctype eklendi *@
+                    <form asp-action="Ekle" method="post" enctype="multipart/form-data">
+
+                        <div class="mb-4 text-center p-3 border border-dashed rounded-4 bg-light">
+                            <label class="form-label fw-bold d-block mb-2"><i class="bi bi-image me-1"></i> Kitap Kapağı</label>
+                            <input type="file" name="kapakDosyasi" class="form-control rounded-pill shadow-sm" accept="image/*" />
+                            <small class="text-muted d-block mt-2">En iyi görünüm için dikey (roman formatı) resim seçin.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Ad" class="form-label fw-semibold">Kitap Adı</label>
+                            <input asp-for="Ad" class="form-control form-control-lg fs-6" placeholder="Örn: Martin Eden" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Yazar" class="form-label fw-semibold">Yazar</label>
+                            <input asp-for="Yazar" class="form-control form-control-lg fs-6" placeholder="Örn: Jack London" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Durum" class="form-label fw-semibold">Okuma Durumu</label>
+                            <select asp-for="Durum" class="form-select form-select-lg fs-6">
+                                <option value="Okunacak">Okunacak 📚</option>
+                                <option value="Okunuyor">Okunuyor 📖</option>
+                                <option value="Bitti">Bitti ✅</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SayfaSayisi" class="form-label fw-semibold">Sayfa Sayısı</label>
+                                <input asp-for="SayfaSayisi" type="number" class="form-control form-control-lg fs-6" placeholder="0" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Kategori" class="form-label fw-semibold">Kategori</label>
+                                <select asp-for="Kategori" class="form-select form-select-lg fs-6">
+                                    <option value="">Seçiniz...</option>
+                                    <option value="Roman">Roman</option>
+                                    <option value="Yazılım">Yazılım</option>
+                                    <option value="Tarih">Tarih</option>
+                                    <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+                                    <option value="Dini">Dini</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Puan" class="form-label fw-bold text-warning">Puanım (1-5)</label>
+                            <select asp-for="Puan" class="form-select border-warning">
+                                <option value="0">Puan Verilmedi</option>
+                                <option value="1">⭐ (Kötü)</option>
+                                <option value="2">⭐⭐ (İdare Eder)</option>
+                                <option value="3">⭐⭐⭐ (İyi)</option>
+                                <option value="4">⭐⭐⭐⭐ (Çok İyi)</option>
+                                <option value="5">⭐⭐⭐⭐⭐ (Başyapıt)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Yorum" class="form-label fw-bold">Kitap Hakkındaki Notum</label>
+                            <textarea asp-for="Yorum" class="form-control" rows="3" placeholder="Bu kitap sana ne kattı?"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-dark btn-lg rounded-3 py-2 fs-6 shadow">
+                                <i class="bi bi-check-circle me-2"></i>Kütüphaneye Ekle
+                            </button>
+                            <a asp-action="Index" class="btn btn-link text-secondary text-decoration-none small">
+                                Vazgeç ve Listeye Dön
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

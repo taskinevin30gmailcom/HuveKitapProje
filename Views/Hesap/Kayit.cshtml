@@ -1,0 +1,32 @@
+﻿@model HuveKitapProje.Models.Kullanici
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">Huve<span class="text-success">Kitap</span>'a Katıl</h2>
+                    <p class="text-muted">Kendi kütüphaneni oluşturmaya başla.</p>
+                </div>
+                <form asp-action="Kayit" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ad Soyad</label>
+                        <input asp-for="AdSoyad" class="form-control rounded-pill" placeholder="Adınız Soyadınız" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Kullanıcı Adı</label>
+                        <input asp-for="KullaniciAdi" class="form-control rounded-pill" placeholder="Bir kullanıcı adı seçin" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Şifre</label>
+                        <input asp-for="Sifre" type="password" class="form-control rounded-pill" placeholder="Güçlü bir şifre girin" required />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 rounded-pill py-2 shadow-sm">Kayıt Ol</button>
+                    <div class="text-center mt-3">
+                        <a href="/Hesap/Giris" class="text-decoration-none small text-secondary">Zaten hesabın var mı? Giriş yap</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

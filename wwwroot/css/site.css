@@ -1,0 +1,262 @@
+﻿/* --- 1. DEĞİŞKENLER & TEMEL AYARLAR --- */
+:root {
+    --huve-success: #2ecc71;
+    --huve-dark-bg: #0f111a;
+    --huve-card-bg: #1a1c23;
+    --huve-kemik: #fdf5e6;
+    --huve-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #f4f7f6; /* Ferah aydınlık mod arka planı */
+    background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    transition: var(--huve-transition);
+}
+
+/* --- 2. KARANLIK MOD (DARK MODE) --- */
+[data-bs-theme="dark"] body {
+    background-color: var(--huve-dark-bg);
+    background-image: radial-gradient(#1f2937 0.5px, transparent 0.5px);
+    color: #e0e0e0 !important;
+}
+
+[data-bs-theme="dark"] .navbar {
+    background-color: #1a1a1a !important;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .bg-white,
+[data-bs-theme="dark"] .bg-light {
+    background-color: var(--huve-card-bg) !important;
+    border: 1px solid #2d2d2d !important;
+    color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-bs-theme="dark"] textarea {
+    background-color: #2b2b2b !important;
+    color: #ffffff !important;
+    border: 1px solid #444 !important;
+}
+
+/* --- 3. PREMIUM ALINTI KARTI (GÖRSEL ODAKLI) --- */
+.quote-card-glass {
+    background: #000000 !important; /* Her zaman siyah asalet */
+    border-radius: 35px !important;
+    border: 1px solid rgba(46, 204, 113, 0.15) !important;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    transition: var(--huve-transition);
+}
+
+    .quote-card-glass:hover {
+        transform: translateY(-8px);
+        border-color: var(--huve-success) !important;
+    }
+
+.quote-glow-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--huve-success), transparent);
+    opacity: 0.6;
+}
+
+.quote-main-text-premium {
+    font-family: 'Playfair Display', serif !important;
+    font-style: italic;
+    color: var(--huve-kemik) !important;
+    font-size: 2.1rem;
+    line-height: 1.6;
+    text-align: center;
+    text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* Yazar ve Kitap İsmi Okunabilirlik Ayarı */
+.quote-meta-info span {
+    color: #ffffff !important; /* Kart siyah olduğu için metinler hep beyaz kalmalı */
+}
+
+    .quote-meta-info span:last-child {
+        opacity: 0.7;
+    }
+
+/* --- 4. DETAY SAYFASI & SIDEBAR --- */
+.book-sidebar-card {
+    border-radius: 25px !important;
+    transition: var(--huve-transition);
+}
+
+.book-detail-cover {
+    height: 380px;
+    object-fit: cover;
+    filter: brightness(0.95);
+}
+
+.prediction-box {
+    background: rgba(46, 204, 113, 0.05);
+    border: 1px solid rgba(46, 204, 113, 0.1);
+    transition: var(--huve-transition);
+}
+
+/* --- 5. İNDİRME UYUMLULUĞU (HTML2CANVAS) --- */
+.quote-card-glass, .quote-content-final {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    backface-visibility: hidden;
+    transform: translateZ(0); /* Titremeyi ve bozulmayı önler */
+}
+
+/* --- 6. BUTONLAR VE ETKİLEŞİMLER --- */
+.btn-glass-action {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #ffffff;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--huve-transition);
+}
+
+    .btn-glass-action:hover {
+        background: rgba(46, 204, 113, 0.2);
+        color: var(--huve-success);
+        border-color: var(--huve-success);
+        transform: rotate(5deg);
+    }
+
+/* --- 7. YARDIMCI SINIFLAR --- */
+.badge-dot-success {
+    width: 10px;
+    height: 10px;
+    background: var(--huve-success);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 12px rgba(46, 204, 113, 0.6);
+}
+
+.header-underline-premium {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--huve-success), transparent);
+    border-radius: 10px;
+}
+
+.hover-move:hover i {
+    transform: translateX(-5px);
+    transition: var(--huve-transition);
+}
+/* --- PROFİL BUTONU OKUNABİLİRLİK GÜNCELLEMESİ --- */
+
+/* 1. Karanlık Modda Profil Düzenle Butonu */
+[data-bs-theme="dark"] .btn-light,
+[data-bs-theme="dark"] a[href*="Hesap/Düzenle"],
+[data-bs-theme="dark"] .profile-edit-btn {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important; /* Yazıyı bembeyaz yap */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    [data-bs-theme="dark"] .btn-light:hover {
+        background-color: var(--huve-success) !important; /* Üzerine gelince Huve Yeşili olsun */
+        color: #000000 !important; /* Yeşil arka planda siyah yazı daha iyi okunur */
+        border-color: var(--huve-success) !important;
+    }
+
+/* 2. Profildeki İstatistik Başlıkları (KİTAP, BİTTİ, SAYFA) */
+[data-bs-theme="dark"] .card .text-muted.small {
+    color: #b0b0b0 !important; /* Gri yazıları biraz daha aç */
+    font-weight: 600;
+}
+
+/* 3. Genel Link Okunabilirliği */
+[data-bs-theme="dark"] .btn-link.text-secondary {
+    color: #adb5bd !important;
+}
+/* --- KARANLIK MODDA %100 OKUNABİLİRLİK GÜNCELLEMESİ --- */
+
+/* 1. Vitrin Başlığı (HuveKitap Vitrini) */
+[data-bs-theme="dark"] .fw-bold.text-dark,
+[data-bs-theme="dark"] h2.fw-bold {
+    color: #ffffff !important; /* Başlığı tam beyaza çek */
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.1); /* Hafif derinlik kat */
+}
+
+/* 2. Kütüphane Kartlarındaki Kitap İsimleri */
+[data-bs-theme="dark"] .card-body h6.text-dark,
+[data-bs-theme="dark"] .card-body h6,
+[data-bs-theme="dark"] .card-title {
+    color: #f8f9fa !important; /* Silikliği bembeyaz yaparak gider */
+    font-weight: 600 !important;
+}
+
+/* 3. Kartlardaki Yazar İsimleri ve Küçük Metinler */
+[data-bs-theme="dark"] .card-body p.text-muted,
+[data-bs-theme="dark"] .card-body .small {
+    color: #b0b0b0 !important; /* Gri tonu biraz daha açarak görünür yap */
+}
+
+/* 4. Profil Sayfası "Profili Düzenle" Butonu Fix */
+[data-bs-theme="dark"] .btn-light,
+[data-bs-theme="dark"] #profilDuzenleBtn {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+/* --- AYDINLIK MOD PROFİL SEKMESİ DÜZENLEME --- */
+
+/* 1. Aydınlık Modda Profil Butonu (Kırmızı kutu içindeki kısım) */
+[data-bs-theme="light"] .profile-badge,
+[data-bs-theme="light"] a[href*="Profil"],
+[data-bs-theme="light"] .badge.bg-light.text-dark {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important; /* Yazı rengini koyulaştır */
+    border: 1px solid #dee2e6 !important; /* Belirgin bir kenarlık ekle */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important; /* Hafif bir gölge ile öne çıkar */
+}
+
+/* 2. Vitrin Başlığı ve Kitap İsimleri (Aydınlık Mod) */
+[data-bs-theme="light"] .fw-bold.text-dark,
+[data-bs-theme="light"] .card-body h6.text-dark {
+    color: #0f111a !important; /* Derin siyah yaparak okunabilirliği artır */
+}
+
+/* 3. Karanlık Modda Silik Kalan Kitap İsimleri Fix */
+[data-bs-theme="dark"] .card-body h6,
+[data-bs-theme="dark"] .card-title,
+[data-bs-theme="dark"] .header-main-title {
+    color: #ffffff !important; /* Karanlıkta bembeyaz ve net */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* 4. Profildeki Küçük Metinler (KİTAP, BİTTİ, SAYFA) */
+[data-bs-theme="light"] .card .text-muted.small {
+    color: #495057 !important; /* Griyi biraz daha koyulaştır */
+    font-weight: 500;
+}

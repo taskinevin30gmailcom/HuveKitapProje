@@ -1,0 +1,74 @@
+﻿@model HuveKitapProje.Models.Kullanici
+
+@{
+    ViewData["Title"] = "Profil Bilgilerini Güncelle";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-success text-white border-0 pt-4 ps-4 pb-3">
+                    <h3 class="fw-bold mb-0"><i class="bi bi-person-gear me-2"></i>Profil Bilgilerini Güncelle</h3>
+                    <p class="mb-0 opacity-75 small">Kişisel bilgilerini ve profil resmini buradan düzenle.</p>
+                </div>
+
+                <div class="card-body p-4 text-dark bg-white">
+                    <form asp-action="Duzenle" method="post" enctype="multipart/form-data">
+                        @Html.HiddenFor(m => m.Id)
+
+                        <div class="mb-3">
+                            <label asp-for="AdSoyad" class="form-label fw-semibold">AD SOYAD</label>
+                            <input asp-for="AdSoyad" class="form-control rounded-pill border-2 px-3" placeholder="Örn: Evin Taşkın" required />
+                            <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">KULLANICI ADI</label>
+                            <input class="form-control rounded-pill border-2 px-3 bg-light" value="@Model.KullaniciAdi" readonly />
+                            <small class="text-muted ps-2">Kullanıcı adı değiştirilemez.</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold"><i class="bi bi-image me-1"></i> PROFiL RESMİ</label>
+                            <div class="p-4 border rounded-4 bg-light shadow-sm text-center">
+                                @if (!string.IsNullOrEmpty(Model.ProfilResmiUrl))
+                                {
+                                <img src="@Model.ProfilResmiUrl" class="rounded-circle shadow mb-3 border border-white border-4" style="width: 100px; height: 100px; object-fit: cover;">
+                                }
+                                else
+                                {
+                                <div class="bg-secondary bg-opacity-10 rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center shadow-inner" style="width: 100px; height: 100px;">
+                                    <i class="bi bi-person display-4 text-secondary opacity-50"></i>
+                                </div>
+                                }
+
+                                <input type="file" name="resimDosyasi" class="form-control rounded-pill border-2" accept="image/*" />
+                                <div class="text-muted small mt-2">
+                                    En iyi görünüm için kare formatta (roman formatı gibi) resim seçin.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="OkumaHedefi" class="form-label fw-semibold">YILLIK OKUMA HEDEFi (KiTAP)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-2 border-end-0 rounded-start-pill text-success"><i class="bi bi-target"></i></span>
+                                <input asp-for="OkumaHedefi" type="number" class="form-control border-2 border-start-0 rounded-end-pill px-3" placeholder="Örn: 20" />
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-check-circle me-1"></i> Değişiklikleri Kaydet
+                            </button>
+                            <a asp-action="Profil" class="btn btn-outline-secondary rounded-pill fw-bold border-2">
+                                Vazgeç
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

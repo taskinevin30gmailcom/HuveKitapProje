@@ -1,0 +1,136 @@
+﻿@model IEnumerable<HuveKitapProje.Models.Kitap>
+
+    @{
+    ViewData["Title"] = "Kütüphanem";
+    }
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-dark">Huve<span class="text-success">Kitap</span> Vitrini</h2>
+            <a asp-action="Ekle" class="btn btn-success rounded-pill px-4 shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i> Yeni Kitap Ekle
+            </a>
+        </div>
+
+        <div class="row mb-4 g-3">
+            <div class="col-md-6">
+                <div class="input-group shadow-sm rounded-pill overflow-hidden border">
+                    <span class="input-group-text bg-white border-0 text-success"><i class="bi bi-search"></i></span>
+                    <input type="text" id="kitapAra" class="form-control border-0 p-3 text-dark" placeholder="Kitap adı veya yazar ara...">
+                </div>
+            </div>
+            <div class="col-md-6 d-flex align-items-center gap-2 overflow-auto py-2" id="kategoriFiltreleri">
+                <button class="btn btn-success rounded-pill px-4 filter-btn active" data-filter="all">Hepsi</button>
+                <button class="btn btn-outline-success rounded-pill px-4 filter-btn" data-filter="Roman">Roman</button>
+                <button class="btn btn-outline-success rounded-pill px-4 filter-btn" data-filter="Dini">Dini</button>
+                <button class="btn btn-outline-success rounded-pill px-4 filter-btn" data-filter="Yazılım">Yazılım</button>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4" id="kitapListesi">
+            @foreach (var item in Model) {
+            <div class="col kitap-kart" data-category="@item.Kategori">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative hover-card">
+                    <div style="height: 250px; background-color: #eee;">
+                        @if (!string.IsNullOrEmpty(item.KapakResmiUrl)) {
+                        <img src="@item.KapakResmiUrl" class="card-img-top w-100 h-100" style="object-fit: cover;">
+                        } else {
+                        <div class="d-flex align-items-center justify-content-center h-100 text-muted bg-light">
+                            <i class="bi bi-book display-4 opacity-50"></i>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1 text-truncate text-dark">@item.Ad</h6>
+                        <p class="small text-muted mb-2">@item.Yazar</p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="badge rounded-pill bg-light text-dark border small">@item.Kategori</span>
+                            <div class="text-warning small">
+                                @for (int i = 1; i <= 5; i++) {
+                                <i class="bi @(i <= item.Puan ? "bi-star-fill" : "bi-star")"></i>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <div class="d-grid gap-2">
+                            <a asp-action="Detay" asp-route-id="@item.Id" class="btn btn-sm btn-success rounded-pill shadow-sm">
+                                <i class="bi bi-journal-text me-1"></i> Okuma Günlüğü
+                            </a>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Duzenle" asp-route-id="@item.Id" class="btn btn-xs btn-outline-warning w-100 rounded-pill py-1 small">Düzenle</a>
+                                <form asp-action="Sil" asp-route-id="@item.Id" method="post" class="w-100">
+                                    <button type="submit" class="btn btn-xs btn-outline-danger w-100 rounded-pill py-1 small"
+                                            onclick="return confirm('Bu kitabı silmek istediğine emin misin patron?')">
+                                        Sil
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        </div>
+    </div>
+
+    <style>
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .hover-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+            }
+
+        .kitap-kart {
+            transition: all 0.4s ease-in-out;
+        }
+
+        .btn-xs {
+            font-size: 0.75rem;
+        }
+    </style>
+
+    @section Scripts {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const kitapAraInput = document.getElementById('kitapAra');
+                const cards = document.querySelectorAll('.kitap-kart');
+
+                // 🔎 CANLI ARAMA
+                kitapAraInput.addEventListener('keyup', function () {
+                    let search = this.value.toLowerCase();
+                    cards.forEach(kart => {
+                        let text = kart.innerText.toLowerCase();
+                        kart.style.display = text.includes(search) ? "block" : "none";
+                    });
+                });
+
+                // 🎯 KATEGORİ FİLTRELEME
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        let filter = this.getAttribute('data-filter');
+
+                        // Buton stillerini güncelle
+                        document.querySelectorAll('.filter-btn').forEach(b => {
+                            b.classList.replace('btn-success', 'btn-outline-success');
+                            b.classList.remove('active');
+                        });
+                        this.classList.replace('btn-outline-success', 'btn-success');
+                        this.classList.add('active');
+
+                        // Kartları süz
+                        cards.forEach(kart => {
+                            let kategori = kart.getAttribute('data-category');
+                            kart.style.display = (filter === 'all' || kategori === filter) ? "block" : "none";
+                        });
+                    });
+                });
+            });
+        </script>
+    }

@@ -1,0 +1,306 @@
+﻿@{
+    ViewData["Title"] = "Okur Akışı";
+}
+
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 20px; z-index: 10;">
+                <div class="card border-0 shadow-lg rounded-4 mb-4 overflow-hidden">
+                    <div style="height: 80px; background: linear-gradient(45deg, #2ecc71, #27ae60);"></div>
+                    <div class="card-body pt-0 text-center text-dark bg-white">
+                        <div class="position-relative" style="margin-top: -45px;">
+                            @if (!string.IsNullOrEmpty(ViewBag.ProfilResmi))
+                            {
+                            <img src="@ViewBag.ProfilResmi" class="rounded-circle border border-4 border-white shadow-sm" style="width: 90px; height: 90px; object-fit: cover;">
+                            }
+                            else
+                            {
+                            <div class="rounded-circle bg-white border border-4 border-white shadow-sm d-inline-flex align-items-center justify-content-center" style="width: 90px; height: 90px;">
+                                <i class="bi bi-person-fill display-4 text-secondary"></i>
+                            </div>
+                            }
+                        </div>
+                        <h5 class="fw-bold mt-3 mb-0">@ViewBag.TamAd</h5>
+                        <p class="text-muted small mb-3">@@@User.Identity?.Name</p>
+
+                        <div class="row g-0 border-top pt-3">
+                            <div class="col-4 border-end">
+                                <h6 class="fw-bold mb-0 text-success">@ViewBag.ToplamKitap</h6>
+                                <small class="text-muted fw-bold" style="font-size: 0.65rem;">KİTAP</small>
+                            </div>
+                            <div class="col-4 border-end">
+                                <h6 class="fw-bold mb-0 text-primary">@ViewBag.OkunanKitap</h6>
+                                <small class="text-muted fw-bold" style="font-size: 0.65rem;">BİTTİ</small>
+                            </div>
+                            <div class="col-4">
+                                <h6 class="fw-bold mb-0 text-warning">@ViewBag.ToplamSayfa</h6>
+                                <small class="text-muted fw-bold" style="font-size: 0.65rem;">SAYFA</small>
+                            </div>
+                        </div>
+                        <div class="d-grid mt-3">
+                            <a href="/Hesap/Profil" class="btn btn-light btn-sm rounded-pill text-muted fw-bold border shadow-sm profile-edit-btn">Profili Düzenle</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 text-dark bg-white">
+                    <h6 class="fw-bold mb-3 d-flex align-items-center small text-uppercase">
+                        <i class="bi bi-pie-chart-fill text-success me-2"></i> Kategori Analizi
+                    </h6>
+                    <div style="height: 220px;">
+                        <canvas id="kategoriGrafik"></canvas>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 p-3 bg-light text-dark">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small class="fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Yıllık Hedef</small>
+                        <small class="fw-bold text-success" style="font-size: 0.7rem;">@ViewBag.OkunanKitap / @ViewBag.OkumaHedefi</small>
+                    </div>
+                    <div class="progress" style="height: 8px; border-radius: 10px;">
+                        <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                             style="width: @(ViewBag.OkumaHedefi > 0 ? (ViewBag.OkunanKitap * 100 / ViewBag.OkumaHedefi) : 0)%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+                <div class="card-body p-4">
+                    <form asp-controller="Sosyal" asp-action="Ekle" method="post">
+                        <div class="d-flex gap-2 mb-3">
+                            <select name="Tur" class="form-select form-select-sm w-auto rounded-pill border-success shadow-sm">
+                                <option value="Alinti">📜 Alıntı</option>
+                                <option value="Inceleme">✍️ İnceleme</option>
+                            </select>
+                            <select name="KitapId" class="form-select form-select-sm rounded-pill border-secondary shadow-sm" required>
+                                <option value="">Hangi Kitap?</option>
+                                @if (ViewBag.KullaniciKitaplari != null)
+                                {
+                                    foreach (var kitap in (List<HuveKitapProje.Models.Kitap>)ViewBag.KullaniciKitaplari)
+                                    {
+                                <option value="@kitap.Id">@kitap.Ad</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <textarea name="Icerik" class="form-control border-0 bg-light rounded-4 p-3 text-dark" rows="2" placeholder="Düşüncelerini buraya not et..." required style="resize:none; font-family: 'Inter', sans-serif;"></textarea>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <input type="text" name="SayfaNo" class="form-control form-control-sm w-25 rounded-pill shadow-sm" placeholder="Sayfa No">
+                            <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">Paylaş</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center mb-4 text-dark">
+                <h5 class="fw-bold mb-0">Huve<span class="text-success">Akış</span></h5>
+                <hr class="flex-grow-1 ms-3 opacity-25">
+            </div>
+
+            @if (ViewBag.Akis != null)
+            {
+                foreach (var item in (List<HuveKitapProje.Models.SosyalIcerik>)ViewBag.Akis)
+                {
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 hover-lift position-relative bg-white text-dark" id="alinti-@item.Id">
+
+                <div class="position-absolute top-0 end-0 m-3 d-flex gap-1 action-hide" data-html2canvas-ignore="true">
+                    <button class="btn btn-icon-sm text-primary"
+                            onclick="editQuote(@item.Id, '@Html.Raw(item.Icerik.Replace("'", "\\'"))', '@item.SayfaNo')" title="Düzenle">
+                        <i class="bi bi-pencil-square"></i>
+                    </button>
+                    <button class="btn btn-icon-sm text-secondary" onclick="captureCard('alinti-@item.Id')" title="Paylaş">
+                        <i class="bi bi-share-fill"></i>
+                    </button>
+                    <form asp-controller="Sosyal" asp-action="Sil" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Silinsin mi patron?');">
+                        <button type="submit" class="btn btn-icon-sm text-danger"><i class="bi bi-trash3-fill"></i></button>
+                    </form>
+                </div>
+
+                <div class="d-flex align-items-center mb-3 pe-5">
+                    <div class="rounded-circle bg-light p-2 me-3 icon-box-render">
+                        <i class="bi @(item.Tur == "Alinti" ? "bi-quote text-success" : "bi-chat-left-dots text-primary") fs-4"></i>
+                    </div>
+                    <div>
+                        <span class="fw-bold d-block text-dark name-render">@item.Kullanici?.AdSoyad</span>
+                        <small class="text-muted date-render">@item.KayitTarihi.ToString("dd MMM yyyy")</small>
+                    </div>
+                </div>
+
+                <p class="fs-5 content-render quote-modern-text @(item.Tur == "Alinti" ? "border-start border-4 border-success ps-3 py-1" : "")">
+                    "@item.Icerik"
+                </p>
+
+                <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-2">
+                    <span class="small fw-bold text-success book-render"><i class="bi bi-book-half me-1"></i> @item.Kitap?.Ad</span>
+                    @if (!string.IsNullOrEmpty(item.SayfaNo)) {
+                    <span class="badge bg-light text-dark border rounded-pill page-render">S: @item.SayfaNo</span>
+                            }
+                </div>
+            </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Alıntıyı Düzenle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Sosyal" asp-action="Duzenle" method="post">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" id="editId" />
+                    <div class="mb-3">
+                        <textarea name="Icerik" id="editIcerik" class="form-control bg-light border-0 rounded-4 p-3" rows="4" required style="resize:none; font-family: 'Inter', sans-serif;"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" name="SayfaNo" id="editSayfaNo" class="form-control bg-light border-0 rounded-pill px-3" placeholder="Sayfa No" />
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Modern Tipografi */
+    @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600&display=swap');
+
+    .quote-modern-text {
+        font-family: 'Inter', sans-serif !important;
+        color: #2d3436;
+        line-height: 1.6;
+    }
+
+    .name-render {
+        font-family: 'Outfit', sans-serif !important;
+    }
+
+    .btn-icon-sm {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: all 0.2s;
+        border: none;
+        background: transparent;
+    }
+
+        .btn-icon-sm:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+    [data-bs-theme="dark"] .bg-white {
+        background-color: #1a1c23 !important;
+    }
+
+    [data-bs-theme="dark"] .text-dark, [data-bs-theme="dark"] .quote-modern-text {
+        color: #ffffff !important;
+    }
+
+    [data-bs-theme="dark"] .modal-content {
+        background-color: #1a1c23;
+        color: white;
+    }
+
+    [data-bs-theme="dark"] .btn-icon-sm:hover {
+        background: rgba(255,255,255,0.05);
+    }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // --- 📊 GRAFİK MOTORU ---
+        const ctx = document.getElementById('kategoriGrafik');
+        if (ctx) {
+            const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(ViewBag.KategoriEtiketleri)),
+                    datasets: [{
+                        data: @Html.Raw(Json.Serialize(ViewBag.KategoriSayilari)),
+                        backgroundColor: ['#2ecc71', '#3498db', '#f1c40f', '#e67e22', '#9b59b6', '#e74c3c'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: isDark ? '#ffffff' : '#666666', usePointStyle: true, font: { size: 10 } } }
+                    },
+                    cutout: '75%'
+                }
+            });
+        }
+
+        // --- 📝 DÜZENLEME FONKSİYONU ---
+        function editQuote(id, icerik, sayfaNo) {
+            document.getElementById('editId').value = id;
+            document.getElementById('editIcerik').value = icerik;
+            document.getElementById('editSayfaNo').value = sayfaNo;
+            new bootstrap.Modal(document.getElementById('editModal')).show();
+        }
+
+        // --- 📸 İNDİRME MOTORU (TÜRKÇE KARAKTER FiX V6) ---
+        async function captureCard(elementId) {
+            const element = document.getElementById(elementId);
+            const currentTheme = document.documentElement.getAttribute('data-bs-theme') || 'light';
+
+            html2canvas(element, {
+                scale: 3, useCORS: true,
+                backgroundColor: currentTheme === 'dark' ? '#0f172a' : '#ffffff',
+                onclone: (clonedDoc) => {
+                    const card = clonedDoc.getElementById(elementId);
+                    const isDark = currentTheme === 'dark';
+                    const textColor = isDark ? '#f1f5f9' : '#1e293b';
+
+                    card.style.background = isDark ? '#0f172a' : '#ffffff';
+                    card.style.padding = "60px";
+                    card.style.borderRadius = "0";
+
+                    // Metin Renklerini Sabitle
+                    card.querySelector('.content-render').style.color = textColor;
+                    card.querySelector('.name-render').style.color = textColor;
+                    card.querySelector('.book-render').style.color = '#2ecc71';
+
+                    // --- TÜRKÇE KARAKTER VE ESTETİK FiX ---
+                    const branding = document.createElement('div');
+                    branding.style.marginTop = "40px";
+                    branding.style.textAlign = "center";
+                    branding.style.fontSize = "12px";
+                    branding.style.letterSpacing = "6px";
+                    branding.style.opacity = "0.4";
+                    branding.style.color = textColor;
+                    branding.style.fontWeight = "700";
+                    branding.style.textTransform = "uppercase"; // CSS büyütme
+
+                    // İsmi elementten direkt okuyarak encoding hatasını önle
+                    const rawName = card.querySelector('.name-render').textContent;
+                    branding.textContent = "HUVEKITAP | " + rawName;
+
+                    card.appendChild(branding);
+                }
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `HuveAkis_${new Date().getTime()}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+    </script>
+}

@@ -1,0 +1,109 @@
+﻿@model HuveKitapProje.Models.Kitap
+
+@{
+    ViewData["Title"] = "Kitabı Düzenle";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-warning text-dark border-0 pt-4 ps-4 pb-3">
+                    <h3 class="fw-bold mb-0"><i class="bi bi-pencil-square me-2"></i>Kitabı Düzenle</h3>
+                    <p class="mb-0 opacity-75 small">Bilgileri güncelleyerek kütüphaneni düzenle.</p>
+                </div>
+
+                <div class="card-body p-4 text-dark bg-white">
+                    <form asp-action="Duzenle" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="KullaniciId" />
+                        <input type="hidden" asp-for="KapakResmiUrl" />
+
+                        <div class="mb-4 text-center p-3 border rounded-4 bg-light shadow-sm">
+                            <label class="form-label fw-bold d-block text-secondary">Kitap Kapağı</label>
+                            @if (!string.IsNullOrEmpty(Model.KapakResmiUrl)) {
+                            <img src="@Model.KapakResmiUrl" class="rounded shadow mb-3 border border-white border-4" style="width: 120px; height: 180px; object-fit: cover;">
+                            } else {
+                            <div class="bg-secondary bg-opacity-10 rounded mb-3 mx-auto d-flex align-items-center justify-content-center shadow-inner" style="width: 120px; height: 180px;">
+                                <i class="bi bi-book display-4 text-secondary opacity-50"></i>
+                            </div>
+                            }
+                            <input type="file" name="kapakDosyasi" class="form-control rounded-pill border-2" accept="image/*" />
+                            <small class="text-muted d-block mt-2 font-italic">Değiştirmek istemiyorsanız boş bırakın.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Ad" class="form-label fw-semibold">Kitap Adı</label>
+                            <input asp-for="Ad" class="form-control rounded-pill border-2 px-3" required />
+                            <span asp-validation-for="Ad" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Yazar" class="form-label fw-semibold">Yazar</label>
+                            <input asp-for="Yazar" class="form-control rounded-pill border-2 px-3" required />
+                            <span asp-validation-for="Yazar" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3 p-3 bg-success bg-opacity-10 rounded-4 border border-success border-dashed shadow-sm">
+                            <label class="form-label fw-bold text-success"><i class="bi bi-graph-up-arrow me-1"></i> Bugün Kaç Sayfa Okudun?</label>
+                            <input type="number" name="gunlukOkuma" class="form-control rounded-pill border-2 px-3" placeholder="Örn: 20" min="0" />
+                            <small class="text-success small d-block mt-1 ps-2">Bu veri Isı Haritası'na eklenecektir.</small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="SayfaSayisi" class="form-label fw-semibold">Toplam Sayfa</label>
+                                <input asp-for="SayfaSayisi" type="number" class="form-control rounded-pill border-2" min="1" />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Durum" class="form-label fw-semibold">Durum</label>
+                                <select asp-for="Durum" class="form-select rounded-pill border-2 px-3">
+                                    <option value="Okunacak">Okunacak 📚</option>
+                                    <option value="Okunuyor">Okunuyor 📖</option>
+                                    <option value="Bitti">Bitti ✅</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Kategori" class="form-label fw-semibold">Kategori</label>
+                                <select asp-for="Kategori" class="form-select rounded-pill border-2 px-3">
+                                    <option value="Roman">Roman</option>
+                                    <option value="Dini">Dini</option>
+                                    <option value="Yazılım">Yazılım</option>
+                                    <option value="Felsefe">Felsefe</option>
+                                    <option value="Diğer">Diğer</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Puan" class="form-label fw-bold text-warning">Puanım (1-5)</label>
+                            <select asp-for="Puan" class="form-select border-warning rounded-pill border-2 px-3">
+                                <option value="0">Puan Verilmedi</option>
+                                <option value="1">⭐ Berbat</option>
+                                <option value="2">⭐⭐ Kötü</option>
+                                <option value="3">⭐⭐⭐ Orta</option>
+                                <option value="4">⭐⭐⭐⭐ İyi</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Harika!</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Yorum" class="form-label fw-bold">İncelemem</label>
+                            <textarea asp-for="Yorum" class="form-control rounded-4 border-2 p-3" rows="3" placeholder="Bu kitap sana ne kattı patron?"></textarea>
+                            <span asp-validation-for="Yorum" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg rounded-pill fw-bold text-dark shadow-sm">
+                                <i class="bi bi-save me-1"></i> Değişiklikleri Kaydet
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill fw-bold border-2">
+                                Vazgeç
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

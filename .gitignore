@@ -1,0 +1,13 @@
+﻿## Visual Studio gereksizleri
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+## Kullanıcıya özel ayarlar
+appsettings.Development.json
+
+## Yayın dosyaları
+publish/
